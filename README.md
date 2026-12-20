@@ -56,6 +56,61 @@ CSV imports add/update entries; remove withdrawn addresses explicitly when
 refreshing. List quotas depend on your plan. If the inline rule exceeds
 Cloudflare's size limit, use the list-backed rule.
 
+## Gcore
+
+On a Gcore Cloud VM or bare-metal server, use the [nftables](#nftables) file
+as-is. For traffic that goes through Gcore CDN or WAAP, use one of these. All
+requests use an API token: `Authorization: APIKey $GCORE_API_KEY`.
+
+### CDN resource (IP ACL)
+
+[cdn-ip-acl.json](gcore/cdn-ip-acl.json) sets the `ip_address_acl` option on a
+CDN resource. Blocked clients get HTTP 403.
+
+```sh
+curl -X PATCH "https://api.gcore.com/cdn/resources/$RESOURCE_ID" \
+  -H "Authorization: APIKey $GCORE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data @gcore/cdn-ip-acl.json
+```
+
+- `policy_type` is `allow`: allow everyone except the listed networks. Do not
+  change it to `deny`; that blocks everyone except Anthropic.
+- The ACL matches IP networks only, not ASNs, so the file holds all prefixes
+  from [data/ips.txt](data/ips.txt). The limit is 600 entries.
+- This replaces any `ip_address_acl` that the resource already has. If you
+  keep your own entries, merge the lists first. You can also set the option on a
+  CDN rule (`/cdn/resources/$RESOURCE_ID/rules/$RULE_ID`) to cover one path.
+
+### WAAP
+
+With an advanced-rules plan, create one rule from
+[waap-advanced-rule.json](gcore/waap-advanced-rule.json). It matches the ASNs
+(`whois.asn`) or any prefix (`request.ip_in_range`):
+
+```sh
+curl -X POST "https://api.gcore.com/waap/v1/domains/$WAAP_DOMAIN_ID/advanced-rules" \
+  -H "Authorization: APIKey $GCORE_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data @gcore/waap-advanced-rule.json
+```
+
+Without advanced rules, use custom rules. Custom rule conditions are combined
+with AND, so [waap-custom-rules.json](gcore/waap-custom-rules.json) holds one
+ASN rule plus one IP-range rule per prefix. Post each item:
+
+```sh
+jq -c '.[]' gcore/waap-custom-rules.json | while read -r rule; do
+  curl -X POST "https://api.gcore.com/waap/v1/domains/$WAAP_DOMAIN_ID/custom-rules" \
+    -H "Authorization: APIKey $GCORE_API_KEY" \
+    -H "Content-Type: application/json" \
+    --data "$rule"
+done
+```
+
+Custom rule count depends on your WAAP plan. When you refresh, update or delete
+the old rules; a second POST adds duplicates.
+
 ## Update
 
 Local updates require Python 3.10+ and curl:

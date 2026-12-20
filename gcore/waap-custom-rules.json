@@ -1,0 +1,326 @@
+[
+  {
+    "name": "Block Anthropic ASNs",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "asn": {
+          "asns": [
+            4167,
+            60808,
+            399358,
+            400243,
+            401551
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 01",
+    "description": "34.152.124.140/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "34.152.124.140",
+          "upper_bound": "34.152.124.140"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 02",
+    "description": "34.153.21.190/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "34.153.21.190",
+          "upper_bound": "34.153.21.190"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 03",
+    "description": "34.162.27.34/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "34.162.27.34",
+          "upper_bound": "34.162.27.34"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 04",
+    "description": "34.162.86.102/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "34.162.86.102",
+          "upper_bound": "34.162.86.102"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 05",
+    "description": "34.162.90.102/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "34.162.90.102",
+          "upper_bound": "34.162.90.102"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 06",
+    "description": "34.162.111.78/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "34.162.111.78",
+          "upper_bound": "34.162.111.78"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 07",
+    "description": "34.162.153.71/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "34.162.153.71",
+          "upper_bound": "34.162.153.71"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 08",
+    "description": "34.162.191.81/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "34.162.191.81",
+          "upper_bound": "34.162.191.81"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 09",
+    "description": "34.162.230.222/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "34.162.230.222",
+          "upper_bound": "34.162.230.222"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 10",
+    "description": "34.162.244.71/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "34.162.244.71",
+          "upper_bound": "34.162.244.71"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 11",
+    "description": "34.186.252.4/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "34.186.252.4",
+          "upper_bound": "34.186.252.4"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 12",
+    "description": "136.79.143.251/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "136.79.143.251",
+          "upper_bound": "136.79.143.251"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 13",
+    "description": "136.83.20.215/32",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "136.83.20.215",
+          "upper_bound": "136.83.20.215"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 14",
+    "description": "153.61.208.0/20",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "153.61.208.0",
+          "upper_bound": "153.61.223.255"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 15",
+    "description": "160.79.104.0/21",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "160.79.104.0",
+          "upper_bound": "160.79.111.255"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 16",
+    "description": "209.249.57.0/24",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "209.249.57.0",
+          "upper_bound": "209.249.57.255"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 17",
+    "description": "216.73.216.0/22",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "216.73.216.0",
+          "upper_bound": "216.73.219.255"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 18",
+    "description": "2607:6bc0::/48",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "2607:6bc0::",
+          "upper_bound": "2607:6bc0:0:ffff:ffff:ffff:ffff:ffff"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Block Anthropic range 19",
+    "description": "2607:6bc0:11::/48",
+    "enabled": true,
+    "action": {
+      "block": {}
+    },
+    "conditions": [
+      {
+        "ip_range": {
+          "lower_bound": "2607:6bc0:11::",
+          "upper_bound": "2607:6bc0:11:ffff:ffff:ffff:ffff:ffff"
+        }
+      }
+    ]
+  }
+]

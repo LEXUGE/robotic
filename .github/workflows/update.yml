@@ -34,7 +34,7 @@ jobs:
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          git add -- data/anthropic.json data/ips.txt anthropic.nft cloudflare/sources.csv cloudflare/rule.txt cloudflare/rule-inline.txt
+          git add -- data/anthropic.json data/ips.txt anthropic.nft cloudflare/sources.csv cloudflare/rule.txt cloudflare/rule-inline.txt gcore/cdn-ip-acl.json gcore/waap-advanced-rule.json gcore/waap-custom-rules.json
           if git diff --cached --quiet; then
             exit 0
           fi
