@@ -9,6 +9,10 @@ From https://github.com/the-shop/mitnc/tree/main#why-this-exists
 >
 > Public builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.
 
+## Plaintext
+
+[data/ips.txt](data/ips.txt)
+
 ## nftables
 
 Review [anthropic.nft](anthropic.nft), then load it:
@@ -60,7 +64,7 @@ Local updates require Python 3.10+ and curl:
 python3 data/update.py
 ```
 
-Refreshes [data/anthropic.json](data/anthropic.json) and both exports; applies no
+Refreshes [data/anthropic.json](data/anthropic.json) and all exports; applies no
 firewall changes. Source URLs and timestamps are recorded in the JSON. Review
 the diff before deploying. Use `--render` to regenerate from local data or
 `--check` to check export consistency without fetching.

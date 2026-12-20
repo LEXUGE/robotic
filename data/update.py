@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh Anthropic source data and render the nftables/Cloudflare exports."""
+"""Refresh Anthropic source data and render plaintext/nftables/Cloudflare exports."""
 
 import argparse
 import ipaddress
@@ -180,6 +180,7 @@ def render(data):
     if len(inline.encode("utf-8")) > 4096:
         print("Inline Cloudflare expression exceeds 4096 bytes; use sources.csv and rule.txt", file=sys.stderr)
     return {
+        ROOT / "data/ips.txt": "\n".join(all_prefixes) + "\n",
         ROOT / "anthropic.nft": nft,
         ROOT / "cloudflare/sources.csv": "\n".join(sources) + "\n",
         ROOT / "cloudflare/rule.txt": rule,
@@ -207,7 +208,7 @@ def main():
     for path, text in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
-    print("Updated data/anthropic.json, anthropic.nft, and cloudflare/")
+    print("Updated source data and blocklist exports")
 
 
 if __name__ == "__main__":
